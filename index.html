@@ -42,6 +42,7 @@ dialog::backdrop{background:#000a}
 .aviso{animation-name:surge}@keyframes surge{from{opacity:0}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
@@ -76,9 +77,11 @@ dialog::backdrop{background:#000a}
 <div id="listaAtv" aria-live="polite"></div></section>
 <p><small>Protótipo acadêmico: os dados ficam salvos somente neste navegador. Menores de idade devem participar com autorização e acompanhamento de um responsável.</small></p>
 </main>
+<div id="voz" class="sr" role="status"></div>
 <dialog id="dlg" aria-labelledby="dlgT">
 <form id="fAg">
 <h3 id="dlgT"></h3>
+<div id="vozDlg" class="sr" role="status"></div>
 <label for="aluNome">Nome do aluno</label><input id="aluNome" required>
 <label for="data">Data</label><input id="data" type="date" required>
 <label for="hora">Horário</label><select id="hora"><option>09:00</option><option>14:00</option></select>
@@ -88,7 +91,7 @@ dialog::backdrop{background:#000a}
 </dialog>
 <script>
 const $=id=>document.getElementById(id);
-function aviso(msg){document.querySelector('.aviso')?.remove();const d=el('div',msg,$('dlg').open?$('dlg'):document.body);d.className='aviso';d.setAttribute('role','status');setTimeout(()=>d.remove(),3500)}
+function aviso(msg){document.querySelector('.aviso')?.remove();const d=el('div',msg,$('dlg').open?$('dlg'):document.body);d.className='aviso';d.setAttribute('aria-hidden','true');const v=$($('dlg').open?'vozDlg':'voz');v.textContent='';setTimeout(()=>v.textContent=msg,100);setTimeout(()=>d.remove(),3500)}
 const materias=['Português','Matemática','Ciências','História','Geografia','Inglês','Arte','Educação Física'];
 let db={tutores:[
  {nome:'Prof. André (exemplo)',materia:'Matemática'},{nome:'Dra. Regina (exemplo)',materia:'Português'},
@@ -105,7 +108,7 @@ function mostrarTutores(){
  const box=$('tutores');box.textContent='';
  const lista=db.tutores.filter(t=>t.materia===$('filtro').value);
  if(!lista.length)el('p','Ainda não há monitor nesta matéria. Cadastre um na aba Voluntário.',box);
- lista.forEach(t=>{const d=el('div','',box);d.className='item';el('strong',t.nome,d);el('br','',d);botao('Agendar',()=>agendar(t),d)});
+ lista.forEach(t=>{const d=el('div','',box);d.className='item';el('strong',t.nome,d);el('br','',d);botao('Agendar',()=>agendar(t),d).setAttribute('aria-label','Agendar com '+t.nome)});
 }
 function mostrarAulas(){
  const box=$('listaAulas'),sel=$('aula');box.textContent='';sel.textContent='';
