@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Apoio Educacional - Barueri</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1a365d;--a:#ed8936;--bg:#f7fafc;--tx:#2d3748;--card:#fff;--on:#fff;--bd:#e2e8f0;--soft:#ebf1f8}
+.contraste{--p:#ff0;--a:#0ff;--bg:#000;--tx:#fff;--card:#000;--on:#000;--bd:#fff;--soft:#000}
+*{box-sizing:border-box}
+body{margin:0;font:1.05rem/1.55 'Atkinson Hyperlegible',Verdana,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+header{background:var(--p);color:var(--on);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px max(20px,calc(50% - 410px))}
+header h1{font-size:1.35rem;margin:0}header p{margin:0;font-size:.9rem}header button{margin:0}
+nav{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--bd);padding:0 max(8px,calc(50% - 422px))}
+nav a{padding:14px 12px;white-space:nowrap;text-decoration:none;color:var(--tx)}
+nav a[aria-current]{color:var(--p);font-weight:700}
+#marca{position:absolute;bottom:0;left:0;height:4px;background:var(--a);transition:transform .35s ease,width .35s ease}
+main{max-width:860px;margin:auto;padding:36px 20px}
+main>section{display:none}main>section.ativa{display:block}
+h2{font-size:2rem;line-height:1.2;margin:0 0 20px}
+#inicio h2{font-size:clamp(2.2rem,6vw,3.4rem);max-width:14ch}
+a{color:var(--p)}
+form{max-width:520px}
+label{display:block;margin-top:16px;font-weight:700;font-size:.95rem}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--soft)}
+input[type=checkbox]{width:auto;margin-right:6px}
+button,.acao{display:inline-block;background:var(--p);color:var(--on);border:2px solid var(--p);border-radius:6px;padding:9px 18px;margin:18px 8px 0 0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:filter .2s,transform .1s}
+button:hover,.acao:hover{filter:brightness(1.2)}button:active{transform:scale(.97)}
+header button{border-color:var(--on)}
+.sec{background:transparent;color:var(--p)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.item{border-bottom:1px solid var(--bd);padding:16px 4px;animation:entra .3s ease both;transition:background .2s}
+.item:hover{background:var(--soft)}
+#tutores .item{display:flex;justify-content:space-between;align-items:center;gap:12px}#tutores button{margin:0}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;width:min(440px,92%);padding:24px}
+dialog[open]{animation:entra .25s ease}
+dialog::backdrop{background:#000a}
+.aviso{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:6px;z-index:9;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+.aviso{animation-name:surge}@keyframes surge{from{opacity:0}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Portal de Apoio Educacional</h1><p>Rede pública de Barueri</p></div>
+<button id="contraste" aria-pressed="false">Alto contraste</button>
+</header>
+<nav aria-label="Seções"><a href="#inicio">Início</a><a href="#voluntario">Voluntário</a><a href="#aluno">Buscar mentoria</a><a href="#aulas">Minhas aulas</a><a href="#atividades">Atividades</a><span id="marca" aria-hidden="true"></span></nav>
+<main>
+<section id="inicio"><h2>Uma dúvida de cada vez, com alguém ao lado.</h2><p>Monitores voluntários apoiam de graça alunos da rede pública de Barueri. Projeto de extensão ligado aos ODS 4 e 10.</p>
+<p><a class="acao" href="#aluno">Encontrar um monitor</a> <a class="acao sec" href="#voluntario">Ser monitor</a></p></section>
+<section id="voluntario"><h2>Seja um monitor</h2>
+<form id="fCad">
+<label for="nome">Nome completo</label><input id="nome" required maxlength="80">
+<label for="materia">Matéria</label><select id="materia"></select>
+<label for="meet">Seu link fixo do Google Meet (opcional)</label><input id="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" pattern="https://meet\.google\.com/.+">
+<button>Cadastrar</button>
+</form></section>
+<section id="aluno"><h2>Buscar mentoria</h2>
+<label for="filtro">Disciplina</label><select id="filtro"></select>
+<div id="tutores" aria-live="polite"></div></section>
+<section id="aulas"><h2>Minhas aulas</h2><div id="listaAulas" aria-live="polite"></div></section>
+<section id="atividades"><h2>Portal de atividades</h2>
+<form id="fAtv">
+<label for="aula">Aula (aluno e professor)</label><select id="aula" required></select>
+<label for="titulo">Título da atividade</label><input id="titulo" required>
+<label for="instr">Instruções</label><textarea id="instr" rows="3"></textarea>
+<label for="arq">Arquivo (até 1 MB)</label><input id="arq" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt">
+<label for="url">Ou link (Drive, vídeo etc.)</label><input id="url" type="url" pattern="https?://.+">
+<button>Publicar atividade</button>
+</form>
+<div id="listaAtv" aria-live="polite"></div></section>
+<p><small>Protótipo acadêmico: os dados ficam salvos somente neste navegador. Menores de idade devem participar com autorização e acompanhamento de um responsável.</small></p>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT">
+<form id="fAg">
+<h3 id="dlgT"></h3>
+<label for="aluNome">Nome do aluno</label><input id="aluNome" required>
+<label for="data">Data</label><input id="data" type="date" required>
+<label for="hora">Horário</label><select id="hora"><option>09:00</option><option>14:00</option></select>
+<label><input type="checkbox" required> Tenho autorização do meu responsável (ou sou maior de idade)</label>
+<button>Confirmar</button><button type="button" id="cancelar">Cancelar</button>
+</form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+function aviso(msg){document.querySelector('.aviso')?.remove();const d=el('div',msg,$('dlg').open?$('dlg'):document.body);d.className='aviso';d.setAttribute('role','status');setTimeout(()=>d.remove(),3500)}
+const materias=['Português','Matemática','Ciências','História','Geografia','Inglês','Arte','Educação Física'];
+let db={tutores:[
+ {nome:'Prof. André (exemplo)',materia:'Matemática'},{nome:'Dra. Regina (exemplo)',materia:'Português'},
+ {nome:'Biólogo Samuel (exemplo)',materia:'Ciências'},{nome:'Igor Rocha (exemplo)',materia:'História'}],aulas:[],atv:[]};
+try{db=JSON.parse(localStorage.getItem('apoio'))||db}catch(e){}
+let alvo;
+function salvar(){try{localStorage.setItem('apoio',JSON.stringify(db));return true}catch(e){aviso('Não foi possível salvar (armazenamento cheio ou bloqueado).');return false}}
+function el(tag,texto,pai){const e=document.createElement(tag);e.textContent=texto;pai&&pai.append(e);return e}
+function link(texto,href,pai){const a=el('a',texto,pai);a.href=href;a.target='_blank';a.rel='noopener';return a}
+function botao(texto,fn,pai){const b=el('button',texto,pai);b.type='button';b.onclick=fn;return b}
+const dataBR=d=>d.split('-').reverse().join('/');
+function agendar(t,aluno=''){alvo=t;$('fAg').reset();$('aluNome').value=aluno;$('dlgT').textContent='Agendar com '+t.nome;$('data').min=new Date().toLocaleDateString('en-CA');$('dlg').showModal()}
+function mostrarTutores(){
+ const box=$('tutores');box.textContent='';
+ const lista=db.tutores.filter(t=>t.materia===$('filtro').value);
+ if(!lista.length)el('p','Ainda não há monitor nesta matéria. Cadastre um na aba Voluntário.',box);
+ lista.forEach(t=>{const d=el('div','',box);d.className='item';el('strong',t.nome,d);el('br','',d);botao('Agendar',()=>agendar(t),d)});
+}
+function mostrarAulas(){
+ const box=$('listaAulas'),sel=$('aula');box.textContent='';sel.textContent='';
+ if(!db.aulas.length)el('p','Nenhuma aula agendada.',box);
+ db.aulas.forEach((a,i)=>{
+  const rot=`${a.aluno} com ${a.tutor.nome} - ${a.tutor.materia} - ${dataBR(a.data)} às ${a.hora}`;
+  sel.add(new Option(rot,i));
+  const d=el('div','',box);d.className='item';el('p',rot,d);
+  if(a.feita){el('p','Aula concluída.',d);botao('Agendar próxima aula',()=>agendar(a.tutor,a.aluno),d);return}
+  if(a.tutor.meet)link('Entrar na chamada do Meet',a.tutor.meet,d).className='acao';
+  else{link('Criar sala no Google Meet',"https://meet.google.com/new",d);el('p','O professor cria a sala e envia o link ao aluno.',d)}
+  el('br','',d);botao('Concluir aula',()=>{a.feita=true;salvar();mostrarAulas()},d).className='sec';
+ });
+}
+function mostrarAtv(){
+ const box=$('listaAtv');box.textContent='';
+ db.atv.forEach(x=>{const d=el('div','',box);d.className='item';el('strong',x.titulo,d);el('p',x.aula,d);el('p',x.instr,d);
+  if(x.arq){link('Baixar '+x.nomeArq,x.arq,d).download=x.nomeArq;el('br','',d)}
+  if(x.url)link('Abrir link',x.url,d)});
+}
+[...materias].forEach(m=>{$('materia').add(new Option(m));$('filtro').add(new Option(m))});
+$('contraste').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('contraste'));
+$('filtro').onchange=mostrarTutores;
+$('cancelar').onclick=()=>$('dlg').close();
+$('fCad').onsubmit=e=>{e.preventDefault();db.tutores.push({nome:$('nome').value.trim(),materia:$('materia').value,meet:$('meet').value});if(salvar()){$('filtro').value=$('materia').value;mostrarTutores();e.target.reset();aviso('Cadastro realizado!')}};
+$('fAg').onsubmit=e=>{e.preventDefault();const data=$('data').value,hora=$('hora').value;
+ if(new Date(data+'T'+hora)<new Date())return aviso('Escolha um horário futuro.');
+ if(db.aulas.some(a=>!a.feita&&a.tutor.nome===alvo.nome&&a.data===data&&a.hora===hora))return aviso('Horário já ocupado.');
+ db.aulas.push({tutor:alvo,aluno:$('aluNome').value.trim(),data,hora});salvar();mostrarAulas();$('dlg').close();location.hash='aulas';aviso('Aula agendada.')};
+$('fAtv').onsubmit=e=>{e.preventDefault();const f=$('arq').files[0];
+ if(f&&f.size>1048576)return aviso('O arquivo passa de 1 MB. Use um link.');
+ const x={aula:$('aula').selectedOptions[0].text,titulo:$('titulo').value,instr:$('instr').value,url:$('url').value};
+ const fim=()=>{db.atv.push(x);if(salvar()){e.target.reset();mostrarAtv()}else db.atv.pop()};
+ if(!f)return fim();
+ const r=new FileReader();r.onload=()=>{x.arq=r.result;x.nomeArq=f.name;fim()};r.readAsDataURL(f)};
+mostrarTutores();mostrarAulas();mostrarAtv();
+function abrirAba(){
+ const abas=[...document.querySelectorAll('main>section')];
+ const atual=abas.find(x=>'#'+x.id===location.hash)||abas[0];
+ const trocar=()=>{
+  abas.forEach(x=>x.classList.toggle('ativa',x===atual));
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+atual.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  marcar();scrollTo(0,0);
+ };
+ document.startViewTransition?document.startViewTransition(trocar):trocar();
+}
+function marcar(){const a=document.querySelector('nav a[aria-current]');if(a){$('marca').style.width=a.offsetWidth+'px';$('marca').style.transform=`translateX(${a.offsetLeft}px)`}}
+addEventListener('hashchange',abrirAba);addEventListener('resize',marcar);document.fonts.ready.then(marcar);abrirAba();
+</script>
+</body>
+</html>
